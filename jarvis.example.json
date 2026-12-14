@@ -1,0 +1,15 @@
+{
+  "apps": {
+    "browser": ["firefox"],
+    "terminal": ["gnome-terminal"]
+  },
+  "websites": {
+    "docs": "https://docs.python.org/3/"
+  },
+  "folders": {
+    "projects": "~/projects"
+  },
+  "contacts": {
+    "manager": "your.manager@example.com"
+  }
+}

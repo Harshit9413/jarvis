@@ -1,0 +1,9 @@
+faster-whisper
+piper-tts
+edge-tts
+yt-dlp
+playwright
+openai
+openwakeword==0.4.0
+numpy
+av

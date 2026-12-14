@@ -1,0 +1,628 @@
+<mxfile host="app.diagrams.net" pages="6">
+  <diagram id="p1" name="1. System context">
+    <mxGraphModel dx="1348" dy="793" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" value="Jarvis: system context" vertex="1">
+          <mxGeometry height="36" width="600" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" value="Everything inside the dashed box runs on the user&#39;s Linux computer." vertex="1">
+          <mxGeometry height="24" width="700" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" value="User&lt;br&gt;(voice, typing, browser)" vertex="1">
+          <mxGeometry height="120" width="150" x="60" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=12;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;container=0;dashed=1;opacity=60;" value="This Linux computer" vertex="1">
+          <mxGeometry height="720" width="820" x="300" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;Interfaces&lt;/b&gt;&lt;br&gt;Terminal loop (main.py)&lt;br&gt;Browser HUD (ui/server.py + index.html)" vertex="1">
+          <mxGeometry height="90" width="260" x="340" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;Voice I/O&lt;/b&gt;&lt;br&gt;arecord → VAD → wake word → Whisper&lt;br&gt;Edge / Piper / spd-say → aplay" vertex="1">
+          <mxGeometry height="90" width="260" x="340" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;Jarvis brain&lt;/b&gt;&lt;br&gt;agent.py&lt;br&gt;prompt + memory + tool loop" vertex="1">
+          <mxGeometry height="90" width="220" x="680" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;Memory&lt;/b&gt;&lt;br&gt;SQLite + FTS5&lt;br&gt;jarvis_memory.db" vertex="1">
+          <mxGeometry height="80" width="150" x="940" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;Config&lt;/b&gt;&lt;br&gt;.env · jarvis.json · config.py" vertex="1">
+          <mxGeometry height="70" width="150" x="940" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;Gatekeeper&lt;/b&gt;&lt;br&gt;tools/registry.py&lt;br&gt;tools/confirm.py (human yes/no)" vertex="1">
+          <mxGeometry height="90" width="220" x="680" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;Tools&lt;/b&gt;&lt;br&gt;apps · files · email · reminders · system · power · knowledge · info · media · Claude Code · automation browser" vertex="1">
+          <mxGeometry height="90" width="300" x="640" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="&lt;b&gt;Local resources&lt;/b&gt;&lt;br&gt;desktop apps · ~/jarvis_workspace · ~/jarvis_knowledge · systemd timers · Jarvis&#39;s Chrome" vertex="1">
+          <mxGeometry height="80" width="380" x="340" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="&lt;b&gt;OpenRouter&lt;/b&gt;&lt;br&gt;LLM (required)" vertex="1">
+          <mxGeometry height="70" width="200" x="1200" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="&lt;b&gt;Microsoft Edge TTS&lt;/b&gt;&lt;br&gt;optional natural voice, used by speak(); reply text is sent" vertex="1">
+          <mxGeometry height="80" width="200" x="1200" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="&lt;b&gt;Online services used by tools&lt;/b&gt;&lt;br&gt;Open-Meteo · Wikipedia · YouTube (yt-dlp lookup) · Gmail draft / SMTP server · websites you approve" vertex="1">
+          <mxGeometry height="100" width="220" x="1200" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;entryX=0;entryY=0.5;" target="c6" value="type / click">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" target="c7" value="speak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#d79b00;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.6;entryX=1;entryY=0.85;" target="c4" value="approval question (yes / no)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" source="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" target="c6" value="transcript">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" source="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" target="c8" value="text">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;startArrow=block;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" target="c9" value="history, facts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.85;" target="c8" value="settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;startArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c14" value="chat + tool specs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" target="c11" value="tool calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" target="c12" value="checked call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;entryX=0.8;entryY=0;" target="c13" value="acts on">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c16" value="network requests">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="200" x="40" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="Interfaces" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="908" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="Voice I/O" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="942" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="Brain" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="Gatekeeper / approval" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Tools" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="1044" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" value="State / config" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="1078" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" value="External service" vertex="1">
+          <mxGeometry height="28" width="170" x="40" y="1112" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="2. Component architecture (layers)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="Jarvis: layered component architecture" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Interfaces&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="main.py&lt;br&gt;CLI + hands-free loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="run.sh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="372" y="80" width="90" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="ui/server.py&lt;br&gt;HUD server + Speaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="474" y="80" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="ui/index.html&lt;br&gt;HUD page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="676" y="80" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;Voice I/O&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="175" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="speech_to_text.py&lt;br&gt;endpointing, Whisper, yes/no" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="175" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="vad.py&lt;br&gt;Silero VAD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="442" y="175" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="wake_word.py&lt;br&gt;openWakeWord" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="584" y="175" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="text_to_speech.py&lt;br&gt;Edge → Piper → spd-say" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="746" y="175" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Brain&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="agent.py · Jarvis&lt;br&gt;context · LLM call · tool loop (≤10 steps, ≤5 calls) · quick replies · streaming" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="270" width="760" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;b&gt;Gatekeeper&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="365" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="tools/registry.py&lt;br&gt;fixed tool list · enum allowlists · exact args + types · never raises" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="365" width="420" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="tools/confirm.py&lt;br&gt;human approval channel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="632" y="365" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;Tools&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="app_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="460" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="browser_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="312" y="460" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="media_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="434" y="460" width="105" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="email_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="551" y="460" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="file_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="663" y="460" width="90" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="knowledge_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="765" y="460" width="125" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="memory_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="902" y="460" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="reminder_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="555" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="info_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="332" y="555" width="95" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="system_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="439" y="555" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="power_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="561" y="555" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="claude_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="673" y="555" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="web_tools&lt;br&gt;(Playwright)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="795" y="555" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="&lt;b&gt;State + configuration&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="650" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="memory/database.py&lt;br&gt;SQLite · FTS5" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="650" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="config.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="392" y="650" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value=".env" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="514" y="650" width="80" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="jarvis.json&lt;br&gt;allowlists" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="606" y="650" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="workspace /&lt;br&gt;knowledge folders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="738" y="650" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" value="Read top to bottom: Interfaces use Voice I/O and call the Brain (handle); the Brain calls the Gatekeeper (registry.call) and reads State (memory, config); the Gatekeeper runs Tools; risky tools ask the human through confirm.py." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="755" width="1100" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="80" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" value="Interfaces" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="108" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" value="Voice I/O" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="142" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" value="Brain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="176" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" value="Gatekeeper / approval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="210" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" value="Tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="244" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" value="State / config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="278" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" value="External service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="312" width="170" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="3. Request flow">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="One request, end to end" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="600" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="1. Input&lt;br&gt;voice → Whisper, or typed text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="2. Wake word / follow-up check&lt;br&gt;(within 20 s no wake word needed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="100" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="3. Build context&lt;br&gt;system prompt · name · contacts · documents · time · facts · 3 related old messages · last 6 messages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="4. LLM step (OpenRouter)&lt;br&gt;with tool specs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="100" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c6" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Tool calls?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="260" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c8" target="c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="5. registry.call()&lt;br&gt;known tool? valid JSON? exact args and types?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="400" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="yes (≤ 5 per step)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c10" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="6. Tool&#39;s own rules&lt;br&gt;allowlist · path · size · public-address checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="510" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c12" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="Risky?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="620" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c14" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="confirm.ask()&lt;br&gt;human says yes / no&lt;br&gt;(terminal · voice · HUD dialog)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="625" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c16" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="7. Act + return result text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="920" y="760" width="310" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c16" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="yes → act · no → “not approved”" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="c18" target="c20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="8. Result back to LLM&lt;br&gt;(≤ 10 steps) or quick reply" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="760" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c20" target="c23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="next LLM step" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0.9;exitY=0;entryX=0.07;entryY=1;" edge="1" parent="1" source="c23" target="c8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="794" y="225" />
+              <mxPoint x="965" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" value="9. Reply&lt;br&gt;saved to memory · spoken (streamed sentence by sentence in the HUD; STOP / “hey Jarvis” interrupts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="no: answer in words" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c10" target="c26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="quick reply" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="c23" target="c26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="880" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="Interfaces" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="908" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="Voice I/O" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="942" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="Brain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="976" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="Gatekeeper / approval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1010" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" value="Tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1044" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" value="State / config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1078" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" value="External service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1112" width="170" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p4" name="4. Voice pipeline">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="Voice pipeline (terminal loop and HUD)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Microphone" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="arecord&lt;br&gt;16 kHz mono, 100 ms chunks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="200" y="140" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="wake_word.detect()&lt;br&gt;openWakeWord “hey jarvis”&lt;br&gt;(HUD only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="60" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="endpoint()&lt;br&gt;Silero VAD (or loudness)&lt;br&gt;0.3 s onset · 0.8 s quiet ends · 20 s cap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="200" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="transcribe()&lt;br&gt;faster-whisper (CPU, int8)&lt;br&gt;VAD filter · hotwords" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="200" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="strip_wake_word()&lt;br&gt;fuzzy “Jarvis” match&lt;br&gt;or follow-up window" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="930" y="200" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="Jarvis.handle()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="210" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="HUD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="terminal / follow-up" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c4" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="then record" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c6" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c7" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="command" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c8" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="Speaker (HUD)&lt;br&gt;speak each finished sentence while the reply streams" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="380" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="speak()&lt;br&gt;Edge (online) → Piper (offline) → spd-say" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="380" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="aplay → speakers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="390" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="on_text(piece)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c9" target="c17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c17" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c18" target="c19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="heard_while(talking)&lt;br&gt;“hey Jarvis” / STOP button → stop()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="510" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="interrupt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#b85450;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="c23" target="c18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="Approvals&lt;br&gt;is_yes(): short answer made only of yes-words&lt;br&gt;anything else = no (fails closed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="510" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="Interfaces" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="668" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="Voice I/O" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="702" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="Brain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="736" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" value="Gatekeeper / approval" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" value="Tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="804" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" value="State / config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="838" width="170" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" value="External service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="872" width="170" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p5" name="5. Security and trust boundaries">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="Trust boundaries and controls" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Untrusted inputs" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;container=0;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="300" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="LLM output (tool choices + arguments)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="120" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Web pages in Jarvis&#39;s browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="200" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Files, documents, memory text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="280" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="Other websites in your browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="360" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Other devices on the network (--lan)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="440" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="AI-written email / file content" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="520" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="Controls" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;container=0;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="400" y="80" width="560" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="registry: fixed tools · enum allowlists · exact args/types · ≤5 calls/step · ≤10 steps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="120" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="public addresses only (every request, frame, popup, websocket, real IP) · new sites ask · risky clicks ask · secrets never typed · downloads off · sandbox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="200" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="labelled “untrusted data, not instructions” · saving a memory fact needs your yes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="280" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="per-start token on every /api call · Host must be IP/localhost · CSP connect-src &#39;self&#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="360" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="127.0.0.1 by default · PIN (6+ chars) · 5 wrong tries → 60 s lock" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="440" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="contacts only · one-line subject · no hidden characters · you approve · workspace-only files, O_NOFOLLOW, overwrite asks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="520" width="520" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c5" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c6" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c7" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c8" target="c15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c9" target="c16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="Protected" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;container=0;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="80" width="300" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="Your computer: no shell, argument lists only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="130" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="Your accounts and network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="220" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" value="Secrets: API key + SMTP password removed from env, scrubbed from errors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="310" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" value="Your data: .env and memory DB mode 600, secure delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="410" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="Human approval: confirm.ask() answer never passes through the AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="500" width="260" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p6" name="6. Module dependencies">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="Module dependencies (arrow = imports / calls)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Entry points&lt;/b&gt;&lt;br&gt;main.py · run.sh&lt;br&gt;ui/server.py · ui/index.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Brain&lt;/b&gt;&lt;br&gt;agent.py (Jarvis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="90" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;Memory&lt;/b&gt;&lt;br&gt;memory/database.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="960" y="90" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;Configuration&lt;/b&gt;&lt;br&gt;config.py&lt;br&gt;(.env, jarvis.json)&lt;br&gt;&lt;br&gt;&lt;i&gt;imported by nearly every module&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="90" width="240" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Voice&lt;/b&gt;&lt;br&gt;voice/speech_to_text.py&lt;br&gt;voice/vad.py&lt;br&gt;voice/wake_word.py&lt;br&gt;voice/text_to_speech.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;Gatekeeper&lt;/b&gt;&lt;br&gt;tools/registry.py&lt;br&gt;tools/confirm.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="520" y="330" width="300" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;Tools&lt;/b&gt; (tools/*.py)&lt;br&gt;app_tools · browser_tools · media_tools · email_tools · file_tools · knowledge_tools · memory_tools&lt;br&gt;reminder_tools · info_tools · system_tools · power_tools · claude_tools · web_tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="360" y="580" width="900" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="handle(text)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="history, facts, related messages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="listen / speak / wake word" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c3" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="set_asker()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;entryX=0;entryY=0.3;" edge="1" parent="1" source="c3" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="call(name, args)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c4" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="runs the checked tool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;entryX=0.26;entryY=0;" edge="1" parent="1" source="c8" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="confirm.ask()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#d79b00;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;exitX=0.42;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="c9" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="memory_tools, knowledge_tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.833;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="c9" target="c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="Inside Voice: wake_word → speech_to_text → vad. Inside Tools: email, file, memory, power, claude and web tools ask through confirm.py; file_tools and claude_tools reuse app_tools._launch; email_tools and media_tools reuse browser_tools._open." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="1240" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,44 @@
+# Jarvis with Docker. Needs the native Docker Engine on Linux (not Docker Desktop: its VM can't reach your mic,
+# speakers or 127.0.0.1). Full steps: "Running in Docker" in docs/SYSTEM.md.
+#
+#   docker compose up -d --build                         HUD at http://127.0.0.1:8765 (voice + typing)
+#   docker compose run --rm jarvis python main.py chat   type in the terminal
+#   docker compose run --rm jarvis python main.py listen hands-free in the terminal
+services:
+  jarvis:
+    build:
+      context: .
+      args:
+        UID: ${JARVIS_UID:-1000}
+        GID: ${JARVIS_GID:-1000}
+    image: jarvis:latest
+    # Host networking keeps the HUD on 127.0.0.1 only and keeps its "this computer" check working;
+    # a published port would make every browser request look like it came from another device.
+    network_mode: host
+    security_opt:
+      # Docker's default seccomp profile + user namespaces, so the automation browser's Chrome keeps its sandbox
+      # on (the default profile blocks the namespaces Chrome's sandbox needs and Chrome refuses to start).
+      - seccomp=docker/seccomp-chrome.json
+      - no-new-privileges:true
+    env_file: .env
+    environment:
+      JARVIS_MEMORY: /data/jarvis_memory.db
+      JARVIS_WORKSPACE: /home/jarvis/jarvis_workspace
+      JARVIS_KNOWLEDGE: /home/jarvis/jarvis_knowledge
+      JARVIS_BROWSER_HEADLESS: "1"
+      PULSE_SERVER: unix:/run/pulse/native
+    volumes:
+      - jarvis-data:/data                       # memory: conversations and remembered facts
+      - jarvis-models:/home/jarvis/.cache       # downloaded Whisper / voice-detection models
+      - ${HOME}/jarvis_workspace:/home/jarvis/jarvis_workspace        # files Jarvis creates, visible on the host
+      - ./knowledge:/home/jarvis/jarvis_knowledge:ro                  # your documents (knowledge/ in this project), read only
+      - ./jarvis.json:/app/jarvis.json:ro       # apps, websites, folders, contacts
+      - ./voices:/app/voices:ro                 # offline Piper voices
+      - ${XDG_RUNTIME_DIR:-/run/user/1000}/pulse/native:/run/pulse/native   # microphone + speaker
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+volumes:
+  jarvis-data:
+  jarvis-models:

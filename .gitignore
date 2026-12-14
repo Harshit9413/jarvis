@@ -1,0 +1,8 @@
+.env
+.venv/
+jarvis.json
+jarvis_memory.db*
+__pycache__/
+ui/holo/vendor/
+voices/
+knowledge/

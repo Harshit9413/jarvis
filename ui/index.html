@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<script type="importmap">{"imports":{"three":"/holo/vendor/three/three.module.js"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03070d;
+    --panel: rgba(8, 24, 38, 0.55);
+    --line: rgba(79, 216, 255, 0.28);
+    --cyan: #4fd8ff;
+    --cyan-dim: #2a7fa0;
+    --text: #cfefff;
+    --muted: #6d9bb3;
+    --amber: #ffb547;
+    --green: #5dffb0;
+    --red: #ff5d6c;
+    --accent: var(--cyan);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 45%, #0b2233 0%, var(--bg) 62%);
+    color: var(--text);
+    font-family: Rajdhani, system-ui, sans-serif;
+    font-size: 17px;
+    overflow: hidden;
+  }
+  body::before { /* faint scan grid */
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(79,216,255,.035) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(79,216,255,.035) 0 1px, transparent 1px 42px);
+  }
+  body::after { /* moving scanline */
+    content: ""; position: fixed; left: 0; right: 0; height: 140px; pointer-events: none;
+    background: linear-gradient(transparent, rgba(79,216,255,.05), transparent);
+    animation: scan 7s linear infinite;
+  }
+  @keyframes scan { from { top: -140px; } to { top: 100%; } }
+
+  .hud { position: relative; z-index: 1; height: 100%; display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.4fr) minmax(260px, 1fr);
+    grid-template-rows: auto 1fr auto; gap: 18px; padding: 18px 22px; }
+  header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center;
+    font-family: Orbitron, sans-serif; letter-spacing: .18em; font-size: 13px; color: var(--muted); }
+  header .brand { color: var(--cyan); font-size: 18px; text-shadow: 0 0 14px rgba(79,216,255,.7); }
+  header .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px var(--green); margin-right: 8px; animation: blink 2s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  .panel { position: relative; background: var(--panel); border: 1px solid var(--line);
+    backdrop-filter: blur(6px); padding: 14px 16px; min-height: 0; display: flex; flex-direction: column;
+    clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+  .panel h2 { margin: 0 0 10px; font-family: Orbitron, sans-serif; font-weight: 500; font-size: 12px;
+    letter-spacing: .25em; color: var(--cyan); display: flex; justify-content: space-between; }
+  .panel h2 span { color: var(--muted); }
+  .scroll { overflow-y: auto; flex: 1; min-height: 0; padding-right: 6px; scrollbar-width: thin;
+    scrollbar-color: var(--cyan-dim) transparent; }
+
+  .msg { margin: 0 0 12px; animation: rise .35s ease-out; line-height: 1.35; }
+  .msg .who { font-family: Orbitron, sans-serif; font-size: 10px; letter-spacing: .2em; color: var(--muted); }
+  .msg.jarvis .who { color: var(--cyan); }
+  .msg.jarvis .body { color: #e8f8ff; text-shadow: 0 0 8px rgba(79,216,255,.25); }
+  .msg.error .body { color: var(--red); }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+  .log { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted); }
+  .log div { padding: 5px 0; border-bottom: 1px dashed rgba(79,216,255,.12); animation: rise .3s ease-out;
+    word-break: break-word; }
+  .log div::before { content: "▸ "; color: var(--cyan); }
+
+  .core { position: relative; display: grid; place-items: center; min-height: 0; }
+  #orb { width: min(100%, 62vh); aspect-ratio: 1; }
+  .status { position: absolute; bottom: 4%; font-family: Orbitron, sans-serif; letter-spacing: .4em;
+    font-size: 13px; color: var(--accent); text-shadow: 0 0 12px var(--accent); transition: color .4s; }
+  .heard { position: absolute; top: 4%; max-width: 90%; text-align: center; color: var(--muted);
+    font-size: 15px; min-height: 1.2em; }
+
+  .side { display: grid; grid-template-rows: 1fr auto; gap: 18px; min-height: 0; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { border: 1px solid var(--line); padding: 8px 10px; }
+  .stat b { display: block; font-family: Orbitron, sans-serif; font-size: 18px; color: var(--cyan); font-weight: 500; }
+  .stat small { color: var(--muted); letter-spacing: .12em; font-size: 11px; }
+  .stat.brief { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .stat.brief input[type=time] { margin-left: auto; background: transparent; color: var(--cyan); border: 1px solid var(--line);
+    font: inherit; padding: 4px 6px; color-scheme: dark; }
+  .stat.brief input[type=checkbox] { accent-color: var(--cyan); width: 16px; height: 16px; }
+
+  footer { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; }
+  .hint { flex: 1; color: var(--muted); font-size: 16px; letter-spacing: .04em; }
+  .hint b { color: var(--cyan); font-weight: 600; }
+  #mic.paused { color: var(--red); border-color: var(--red); }
+  button { font-family: Orbitron, sans-serif; letter-spacing: .15em; font-size: 12px; cursor: pointer;
+    background: transparent; color: var(--cyan); border: 1px solid var(--cyan); padding: 15px 20px;
+    transition: background .2s, box-shadow .2s, color .2s; }
+  button:hover, button:focus-visible { background: rgba(79,216,255,.12); box-shadow: 0 0 18px rgba(79,216,255,.35); outline: none; }
+  button:disabled { opacity: .4; cursor: default; }
+  #mic { width: 56px; height: 52px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+  #mic svg { width: 22px; height: 22px; }
+  #mic.on { color: var(--bg); background: var(--green); border-color: var(--green); box-shadow: 0 0 24px var(--green); }
+
+  .modal { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(1,5,10,.7); }
+  .modal.show { display: grid; }
+  .modal .box { width: min(92vw, 460px); padding: 24px; border: 1px solid var(--amber); background: #071420;
+    box-shadow: 0 0 40px rgba(255,181,71,.25); animation: rise .25s ease-out; }
+  .modal h3 { margin: 0 0 8px; font-family: Orbitron, sans-serif; font-size: 13px; letter-spacing: .25em; color: var(--amber); }
+  .modal p { margin: 0 0 20px; font-size: 18px; }
+  .modal .row { display: flex; gap: 12px; justify-content: flex-end; }
+  .modal .yes { color: var(--amber); border-color: var(--amber); }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .hud { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto auto; height: auto; padding: 16px; }
+    #orb { width: min(100%, 360px); }
+    .panel { max-height: 40vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { body::after { animation: none; display: none; } }
+</style>
+</head>
+<body>
+<div class="hud">
+  <header>
+    <div><span class="brand">J.A.R.V.I.S.</span>&nbsp;&nbsp;JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+    <div><span class="dot"></span><span id="clock">--:--:--</span></div>
+  </header>
+
+  <section class="panel" aria-label="Conversation">
+    <h2>COMMS <span id="count">0</span></h2>
+    <div class="scroll" id="chat" aria-live="polite"></div>
+  </section>
+
+  <section class="core">
+    <div class="heard" id="heard"></div>
+    <canvas id="orb" aria-hidden="true"></canvas>
+    <div class="status" id="status">ONLINE</div>
+  </section>
+
+  <section class="side">
+    <div class="panel">
+      <h2>SYSTEM LOG <span>TOOLS</span></h2>
+      <div class="scroll log" id="log"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="s-req">0</b><small>REQUESTS</small></div>
+      <div class="stat"><b id="s-tool">0</b><small>TOOL CALLS</small></div>
+      <div class="stat"><b id="s-lat">--</b><small>LAST RESPONSE</small></div>
+      <div class="stat"><b id="s-up">00:00</b><small>SESSION</small></div>
+      <label class="stat brief"><input type="checkbox" id="brief-on"> <small>MORNING BRIEFING AT</small>
+        <input type="time" id="brief-at" value="09:00" aria-label="Morning briefing time"></label>
+    </div>
+  </section>
+
+  <footer>
+    <button id="mic" title="Pause / resume listening" aria-label="Pause or resume listening">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <div class="hint" id="hint"></div>
+    <button id="stop" title="Stop talking (Esc)">STOP</button>
+    <button id="holo-btn" title="Hand-controlled hologram (turns on your webcam)">HOLOGRAM</button>
+    <button id="wake" title="When OFF, everything Jarvis hears is a command">WAKE WORD: OFF</button>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="q-title">
+  <div class="box">
+    <h3 id="q-title">AUTHORIZATION REQUIRED</h3>
+    <p id="q-text"></p>
+    <div class="row"><button id="q-no">DENY</button><button class="yes" id="q-yes">AUTHORIZE</button></div>
+  </div>
+</div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+const api = async (path, body) => {
+  const res = await fetch(path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { "X-Jarvis-Token": TOKEN, "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+};
+
+// ---------- state ----------
+const STATES = {
+  idle:      { label: "ONLINE",     color: [79, 216, 255],  speed: 1,   energy: .25 },
+  listening: { label: "LISTENING",  color: [93, 255, 176],  speed: 1.6, energy: .7 },
+  thinking:  { label: "PROCESSING", color: [255, 181, 71],  speed: 4.5, energy: .55 },
+  speaking:  { label: "SPEAKING",   color: [79, 216, 255],  speed: 1.8, energy: .9 },
+  paused:    { label: "PAUSED",     color: [255, 93, 108],  speed: .3,  energy: .1 },
+};
+let mode = "idle";
+function setMode(m) {
+  mode = m;
+  const s = STATES[m];
+  $("status").textContent = s.label;
+  document.documentElement.style.setProperty("--accent", `rgb(${s.color})`);
+  $("mic").classList.toggle("on", m === "listening");
+  $("mic").classList.toggle("paused", m === "paused");
+}
+
+// ---------- orb ----------
+const canvas = $("orb"), ctx = canvas.getContext("2d");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, color = [79, 216, 255], speed = 1, energy = .25, t = 0, last = performance.now();
+function resize() {
+  const r = canvas.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  W = r.width; canvas.width = r.width * dpr; canvas.height = r.width * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener("resize", resize);
+const lerp = (a, b, k) => a + (b - a) * k;
+const rgba = (a) => `rgba(${color.map(Math.round)},${a})`;
+const ticks = Array.from({ length: 72 }, (_, i) => i);
+const particles = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.283, r: .55 + Math.random() * .45, s: .2 + Math.random() * .8 }));
+
+function arc(r, start, len, width, alpha) {
+  ctx.beginPath(); ctx.arc(0, 0, r, start, start + len);
+  ctx.strokeStyle = rgba(alpha); ctx.lineWidth = width; ctx.stroke();
+}
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const s = STATES[mode];
+  color = color.map((c, i) => lerp(c, s.color[i], .06));
+  speed = lerp(speed, reduced ? .3 : s.speed, .05);
+  const pulse = mode === "speaking" ? .5 + .5 * Math.abs(Math.sin(t * 7) * Math.sin(t * 2.3))
+              : mode === "listening" ? .5 + .5 * Math.sin(t * 5) : 0;
+  energy = lerp(energy, s.energy + pulse * .3, .1);
+  t += dt * speed;
+
+  const R = W / 2;
+  ctx.clearRect(0, 0, W, W);
+  ctx.save(); ctx.translate(R, R); ctx.shadowColor = rgba(.9); ctx.shadowBlur = 12;
+
+  // outer tick ring
+  ctx.save(); ctx.rotate(t * .12);
+  for (const i of ticks) {
+    const a = i / ticks.length * 6.283, long = i % 6 === 0;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * R * .93, Math.sin(a) * R * .93);
+    ctx.lineTo(Math.cos(a) * R * (long ? .86 : .9), Math.sin(a) * R * (long ? .86 : .9));
+    ctx.strokeStyle = rgba(long ? .7 : .3); ctx.lineWidth = long ? 2 : 1; ctx.stroke();
+  }
+  ctx.restore();
+
+  // rotating segmented rings
+  ctx.save(); ctx.rotate(-t * .35);
+  for (let k = 0; k < 3; k++) arc(R * .8, k * 2.094, 1.4, 3, .65);
+  ctx.restore();
+  ctx.save(); ctx.rotate(t * .6);
+  for (let k = 0; k < 8; k++) arc(R * .72, k * .785, .5, 6, .35);
+  ctx.restore();
+  ctx.save(); ctx.rotate(-t * .9);
+  arc(R * .64, 0, 4.4, 1.5, .8); arc(R * .64, 4.7, .9, 1.5, .4);
+  ctx.restore();
+
+  // audio-style bars around the core
+  ctx.save(); ctx.rotate(t * .2);
+  const bars = 64;
+  for (let i = 0; i < bars; i++) {
+    const a = i / bars * 6.283;
+    const wave = .5 + .5 * Math.sin(i * .9 + t * 6) * Math.sin(i * .37 - t * 3.1);
+    const h = R * (.03 + .11 * energy * wave);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * R * .5, Math.sin(a) * R * .5);
+    ctx.lineTo(Math.cos(a) * (R * .5 + h), Math.sin(a) * (R * .5 + h));
+    ctx.strokeStyle = rgba(.35 + .5 * wave * energy); ctx.lineWidth = 2; ctx.stroke();
+  }
+  ctx.restore();
+
+  // drifting particles
+  ctx.shadowBlur = 0;
+  for (const p of particles) {
+    p.a += dt * p.s * speed * .3;
+    const r = R * p.r * (.95 + .05 * Math.sin(t + p.a * 3));
+    ctx.fillStyle = rgba(.25 + .3 * p.s);
+    ctx.fillRect(Math.cos(p.a) * r, Math.sin(p.a) * r, 1.6, 1.6);
+  }
+
+  // glowing core
+  const core = R * (.3 + .05 * energy);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, core * 1.6);
+  g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.25, rgba(.9));
+  g.addColorStop(.6, rgba(.25)); g.addColorStop(1, rgba(0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, core * 1.6, 0, 6.283); ctx.fill();
+  ctx.shadowBlur = 20;
+  ctx.save(); ctx.rotate(t * 1.5);
+  for (let k = 0; k < 3; k++) arc(core * .78, k * 2.094, 1.2, 2, .9); // reactor triangle segments
+  ctx.restore();
+  arc(core, 0, 6.283, 1.5, .8);
+
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+
+// ---------- chat ----------
+let requests = 0, seenEvents = 0;
+function addMsg(who, text, cls = "") {
+  const el = document.createElement("div");
+  el.className = `msg ${cls}`;
+  el.innerHTML = `<div class="who"></div><div class="body"></div>`;
+  el.querySelector(".who").textContent = who;
+  el.querySelector(".body").textContent = text; // textContent: replies are shown as text, never HTML
+  $("chat").append(el); $("chat").scrollTop = 1e9;
+  $("count").textContent = $("chat").children.length;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const FOLLOW_UP_MS = 20000; // after a reply, talk again without the wake word
+let handsFree = true, followUntil = 0, briefingDue = false;
+let needWake = false; // false: every phrase heard is a command (background talk too)
+try { needWake = localStorage.getItem("jarvis.wake") === "on"; } catch {}
+
+function showWake() {
+  $("wake").textContent = `WAKE WORD: ${needWake ? "ON" : "OFF"}`;
+  $("hint").innerHTML = needWake
+    ? "Say <b>“Hey Jarvis, …”</b> · after a reply, just keep talking · “Hey Jarvis” or <b>Esc</b> stops it mid-sentence"
+    : "Just speak: <b>everything you say is a command</b> · “Hey Jarvis” or <b>Esc</b> stops it mid-sentence";
+}
+$("wake").onclick = () => {
+  needWake = !needWake;
+  try { localStorage.setItem("jarvis.wake", needWake ? "on" : "off"); } catch {}
+  showWake();
+};
+showWake();
+
+const STOP_WORDS = /^\W*(stop|cancel|quiet|be quiet|shut up|enough|never ?mind|that's enough)\W*$/i;
+let stopped = false; // STOP pressed while Jarvis was thinking: show the reply, don't read it out
+
+async function stopTalking() {
+  stopped = true;
+  $("heard").textContent = "Stopped";
+  await api("/api/stop", {}).catch(() => {});
+}
+$("stop").onclick = stopTalking;
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("modal").classList.contains("show")) stopTalking(); });
+
+async function run(text) {
+  if (STOP_WORDS.test(text)) { $("heard").textContent = "Stopped"; return; } // "Hey Jarvis, stop": nothing to do
+  addMsg("YOU", text);
+  setMode("thinking");
+  stopped = false;
+  const started = performance.now();
+  try {
+    // speak: true -> the server starts talking at the first finished sentence, while the AI is still writing
+    const { reply, speaking } = await api("/api/chat", { text, speak: true });
+    $("s-req").textContent = ++requests;
+    $("s-lat").textContent = ((performance.now() - started) / 1000).toFixed(1) + "s";
+    addMsg("JARVIS", reply, "jarvis");
+    if (!stopped) {
+      setMode("speaking");
+      // speaking: the server is already saying it; otherwise (e.g. an older server) ask for the whole reply
+      const { interrupted } = await api("/api/speak", speaking ? { wait: true } : { text: reply }).catch(() => ({}));
+      if (interrupted) $("heard").textContent = "Yes? Go ahead…"; // "Hey Jarvis" cut it off: listen now
+    }
+  } catch (e) {
+    addMsg("SYSTEM", e.message, "error");
+  }
+  followUntil = Date.now() + FOLLOW_UP_MS;
+}
+
+async function listenLoop() {
+  for (;;) {
+    if (!handsFree) { setMode("paused"); await sleep(300); continue; }
+    if (briefingDue) { briefingDue = false; await run("Good morning! Give me my morning briefing."); continue; }
+    const followUp = !needWake || Date.now() < followUntil; // follow_up = no wake word needed
+    setMode("listening");
+    if (!/^(Yes\?|Stopped|Authorized|Denied)/.test($("heard").textContent))
+      $("heard").textContent = followUp ? "Listening… go ahead" : "Say “Hey Jarvis, …”";
+    let result;
+    try {
+      result = await api("/api/listen", { follow_up: followUp, wake: !followUp });
+    } catch (e) {
+      $("heard").textContent = e.message;
+      setMode("idle"); await sleep(1500); continue;
+    }
+    if (!handsFree) continue; // paused while that recording was running: ignore it
+    const { text, command, error } = result;
+    if (error) { $("heard").textContent = error; setMode("idle"); await sleep(3000); continue; }
+    $("heard").textContent = text ? `“${text}”` : ""; // a status like "Yes?" lasts one listening round
+    if (command === "") { // just the wake word: wait for the command
+      followUntil = Date.now() + FOLLOW_UP_MS;
+    } else if (command) {
+      await run(command);
+    }
+  }
+}
+
+$("mic").onclick = () => { handsFree = !handsFree; if (handsFree) followUntil = 0; };
+
+// ---------- hologram mode: camera + hand tracking + 3D, loaded only when asked for ----------
+let holoLoading = null;   // ONE load, however many commands arrive while it runs (two loads would mean two cameras)
+function holoApp() {
+  holoLoading ??= import("/holo/holo.js")
+    .then(({ createHologramApp }) => createHologramApp({ api, log: (text) => addMsg("SYSTEM", text, "error") }))
+    .catch((e) => { holoLoading = null; throw e; });   // a failed load can be tried again
+  return holoLoading;
+}
+const holoSafely = (fn) => holoApp().then(fn).catch((e) => addMsg("SYSTEM", `Hologram mode could not load: ${e.message}`, "error"));
+$("holo-btn").onclick = () => holoSafely((h) => h.toggle());
+
+// ---------- tool log + confirmations (polled) ----------
+let answered = null; // the question already answered: don't show its box again while Jarvis finishes up
+async function answer(yes) {
+  answered = $("q-text").textContent;
+  $("modal").classList.remove("show");
+  $("heard").textContent = yes ? "Authorized ✓" : "Denied ✗";
+  await api("/api/confirm", { yes }).catch(() => {});
+}
+$("q-yes").onclick = () => answer(true);
+$("q-no").onclick = () => answer(false);
+async function poll() {
+  try {
+    const { events, question, holo: holoCommands = [] } = await api("/api/state");
+    for (const cmd of holoCommands) holoSafely((h) => h.command(cmd));  // from Jarvis's hologram tools
+    if (events.length < seenEvents) seenEvents = 0;
+    for (const line of events.slice(seenEvents)) {
+      if (line === "wake word heard") $("heard").textContent = "Yes? Go ahead…";
+      const el = document.createElement("div");
+      el.textContent = line;
+      $("log").append(el);
+    }
+    seenEvents = events.length;
+    $("log").scrollTop = 1e9;
+    $("s-tool").textContent = events.filter((e) => !/^(heard|confirmation|wake word|interrupted|wrong HUD|HUD opened)/.test(e)).length;
+    if (question && question !== answered && !$("modal").classList.contains("show")) {
+      $("q-text").textContent = question;
+      $("modal").classList.add("show");
+      $("q-no").focus(); // a stray Enter must never approve anything
+    } else if (!question) {
+      answered = null;
+      $("modal").classList.remove("show");
+    }
+  } catch { /* server restarting: try again next tick */ }
+  setTimeout(poll, 600);
+}
+
+// ---------- clock ----------
+const boot = Date.now();
+setInterval(() => {
+  $("clock").textContent = new Date().toLocaleTimeString([], { hour12: false });
+  const s = Math.floor((Date.now() - boot) / 1000);
+  $("s-up").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}, 1000);
+
+// ---------- morning briefing: once a day at the chosen time (or when the HUD opens up to 3 h later) ----------
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+$("brief-on").checked = store.get("jarvis.brief.on") === "1";
+$("brief-at").value = store.get("jarvis.brief.at") || "09:00";
+$("brief-on").onchange = () => store.set("jarvis.brief.on", $("brief-on").checked ? "1" : "0");
+$("brief-at").onchange = () => store.set("jarvis.brief.at", $("brief-at").value);
+setInterval(() => {
+  if (!$("brief-on").checked || !handsFree) return;
+  const now = new Date(), today = now.toDateString();
+  const [h, m] = ($("brief-at").value || "09:00").split(":").map(Number);
+  const late = (now.getHours() * 60 + now.getMinutes()) - (h * 60 + m); // minutes past the briefing time
+  if (late < 0 || late > 180 || store.get("jarvis.brief.done") === today) return;
+  store.set("jarvis.brief.done", today);
+  briefingDue = true; // the listen loop runs it between listening rounds (the mic is busy during one)
+}, 20000);
+
+resize(); setMode("idle"); requestAnimationFrame(frame); poll();
+addMsg("JARVIS", "All systems online. Tell me what you need.", "jarvis");
+listenLoop();
+</script>
+</body>
+</html>

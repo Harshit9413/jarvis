@@ -1,0 +1,10 @@
+# secrets and personal data never go into the image: .env is passed at run time, the rest is mounted
+.env
+jarvis.json
+jarvis_memory.db*
+voices/
+.venv/
+.git/
+**/__pycache__/
+docs/
+knowledge/
